@@ -1,0 +1,38 @@
+% OWNER: Maria
+% Edit only your own section files to avoid merge conflicts.
+% What to write here: docs/PLAN_ECHIPA.md, section 5.
+
+\subsection{Models}
+\owner{Maria}
+A ``model'' here is any procedure that turns a sentence into a list of numbers, its feature vector; the regression then tries to predict the brain response from this vector. We compare five feature sets (Table~\ref{tab:models}), chosen as a ladder in which each step adds one ingredient: trivial properties of the sentence, the meaning of its words without context, context read in both directions, context read from left to right with next-word prediction, and the same architecture without any training. For all of them we follow the extraction code of neural-nlp \citep{schrimpf2021neural}.
+
+\paragraph{Transformers.}
+GPT-2 small \citep{radford2019language} and BERT-base \citep{devlin2019bert} have 12 layers (transformer blocks) of 768 dimensions. Each sentence is given to the model after the preceding sentences of the same topic, up to 512 tokens, so the model reads it in a context similar to a short text; the longest topic in Pereira2018 has 254 GPT-2 tokens, so no context is ever cut. The feature vector of a sentence is the state of its last token. A language model updates the state of every token with information from the tokens before it, so the last token is the only one that has ``seen'' the whole sentence, and fMRI gives a single response per sentence. neural-nlp uses the last token for BERT as well, and BERT is given only the text up to the end of the current sentence, never the following sentences. We take this vector separately from the output of every block and from the embedding layer, i.e.\ 13 layers per model, and score each layer separately. The context follows the original code: sentences are grouped by topic, in a fixed order, although participants read the passages of a topic in random order; the authors of neural-nlp note in their repository that this does not change their results.
+
+\paragraph{Untrained GPT-2.}
+The untrained model has the same architecture as GPT-2 but random weights, so it measures what the architecture alone contributes. Random weights depend on how the software initialises them: neural-nlp used version 2.3.0 of the Transformers library, which draws all weights from a normal distribution with standard deviation 0.02, whereas recent versions additionally shrink some weights of every block (the output projections) by a factor of $1/\sqrt{24}$. We use the original initialisation, and because the result depends on the random draw, we report three random seeds.
+
+\paragraph{GloVe.}
+GloVe \citep{pennington2014glove} gives every word one fixed 300-dimensional vector, learned from how often words occur together in a large corpus; ``bank'' has the same vector next to ``money'' and next to ``river''. As in neural-nlp, we use the \texttt{glove.840B.300d} vectors, split each sentence into words at spaces without lowercasing, and average the word vectors. Words missing from the vocabulary get a vector of zeros that still enters the average: 555 of the 7,730 words (7.2\%), mostly words with attached punctuation such as ``keyboards.''.
+
+\paragraph{Control features.}
+These features contain no meaning at all and set the bar every other model must clear. \emph{Sentence length} is the number of words, as in neural-nlp. Our \emph{length + position} control adds the position of the sentence in its passage (first, second, third or fourth), because \citet{feghhi2024what} show that such features explain much of the brain score when sentences are shuffled between training and test.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrl}
+\toprule
+\textbf{Feature set} & \textbf{Dim.} & \textbf{What it tests} \\
+\midrule
+Sentence length & 1 & trivial feature \\
+Length + position & 2 & trivial features \\
+GloVe (mean of words) & 300 & word meaning, no context \\
+BERT-base & 768 & bidirectional context \\
+GPT-2 small & 768 & left-to-right context \\
+GPT-2 untrained & 768 & architecture only \\
+\bottomrule
+\end{tabular}
+\caption{The feature sets compared. BERT and the two GPT-2 models are scored at each of their 13 layers.}
+\label{tab:models}
+\end{table}

@@ -1,0 +1,43 @@
+% OWNER: Roberta
+% Edit only your own section files to avoid merge conflicts.
+% What to write here: docs/PLAN_ECHIPA.md, section 5. Numbers only from results/.
+
+\subsection{Results}
+\owner{Roberta}
+All numbers come from \texttt{results/scores.csv} and \texttt{results/evaluation/}; the scripts \texttt{evaluation.py} and \texttt{results.py} regenerate every table and figure.
+
+\paragraph{Reproduction.}
+Table~\ref{tab:reproduction} compares our scores with those published in neural-nlp. For GPT-2, BERT and GloVe the best layer and the score agree with the published ones within the spread between participants (for example GPT-2: 0.837 against 0.826). For the untrained GPT-2 the best layer differs (the last block instead of block 5) and the score is close (0.496 against 0.535), which fits what we expect from a model whose weights are random and depend on the seed. We take this as evidence that our code follows the original recipe.
+\input{../results/tables/reproduction_table}
+
+\paragraph{Main results.}
+Table~\ref{tab:results} gives the brain score of each model with the two recipes. With the original recipe (OLS, shuffled sentences) the ordering is the one reported by \citet{schrimpf2021neural}: GPT-2 (0.84) is above BERT (0.57), the untrained GPT-2 (0.50), the control (0.30) and GloVe (0.13). With our recipe (ridge, whole passages) all scores drop, GPT-2 to 0.37, and GPT-2 is no longer distinguishable from the control features (0.24), whose score changes little. Table~\ref{tab:design} shows that the drop comes mainly from the split: with ridge regression and shuffled sentences GPT-2 reaches a score above 1, and with whole passages it does not.
+\input{../results/tables/main_table}
+\input{../results/tables/design_table}
+\input{../results/tables/wilcoxon}
+\paragraph{Comparing models.}
+Table~\ref{tab:wilcoxon} gives the paired tests over participants. With the original recipe GPT-2 is above the control, GloVe and the untrained GPT-2 in all ten participants ($p=0.002$, the smallest value possible with ten participants), and BERT is above the control in eight of ten ($p=0.014$); the untrained GPT-2 is not clearly above the control ($p=0.16$). With our recipe the picture changes: GPT-2 is not different from the control ($p=0.63$, higher in four participants of ten), while GloVe, BERT and the untrained GPT-2 are \emph{below} it (Holm-corrected $p\le0.03$). GPT-2 is still above the untrained GPT-2 (nine participants of ten, corrected $p=0.023$), but its advantage over GloVe (eight of ten) and the advantage of GPT-2 over BERT are not significant after correction. Participants differ strongly (the spread of GPT-2 is $\pm0.39$), and with ten participants only large and consistent differences can be detected.
+
+\paragraph{Significant voxels.}
+The permutation test refits the whole cross-validation 1000 times for every model, which takes about an hour per model with ridge regression, and it has not finished for all models yet. \todo{add the share of significant voxels per model when \texttt{evaluation.py --perm} has finished.}
+
+\paragraph{Comparison with the original studies.}
+Multiplying a brain score by the ceiling gives the raw median correlation. With shuffled sentences and ridge regression, GPT-2 has a median correlation of about 0.34 (score 1.06), and with whole passages about 0.12 (score 0.37). \citet{kauf2024lexical} report about 0.35 and 0.10 for GPT2-xl with the same two kinds of split, so the size of the drop agrees even though our model is smaller and our regression differs. \citet{schrimpf2021neural} report that GPT2-xl explains about 100\% of the explainable variance on Pereira2018; our GPT-2 small reaches 0.84 with their recipe, against 0.83 published for the same model, and the larger model is not part of our comparison. \citet{feghhi2024what} find that sentence length and position account for almost all the score of an untrained GPT2-xl and that a feature set that only follows the passage beats GPT2-xl with shuffled splits. We cannot repeat their analysis, but in our data the control features are above the untrained GPT-2 in all ten participants with our recipe ($p=0.002$), which points in the same direction. \citet{tuckute2024driving} work in a different setting (new sentences and new participants, an encoding model with a correlation of 0.38 on held-out sentences against a ceiling of 0.56 in the preprint), so their numbers are not comparable with ours.
+
+\paragraph{Layers.}
+Figure~\ref{fig:layers} shows the score at each layer. With the original recipe the score of GPT-2 grows, with some irregularities, from the embedding layer to the last block, and the untrained GPT-2 stays almost flat at a level close to that of BERT's middle layers. With our recipe the curve of GPT-2 is much flatter and peaks in the middle of the network, at best at the level of the control, while BERT and the untrained GPT-2 stay clearly below it.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/layers.pdf}
+\caption{Brain score at each layer for GPT-2, BERT and untrained GPT-2 (mean over participants, shaded: standard error), with the original recipe (left) and our recipe (right). The dotted lines are the single feature sets GloVe and the control.}
+\label{fig:layers}
+\end{figure*}
+
+\paragraph{Regions.}
+Figure~\ref{fig:roi} shows the score in each of the 12 regions of the language network for our recipe. GPT-2 is above GloVe on average in all 12 regions, and it is highest in the left anterior temporal region (0.53) and lowest in the right middle frontal gyrus (0.07). The control features are higher than GPT-2 in seven regions, among them the left posterior temporal and left frontal regions. We did not test these differences between regions, so we read them only as a description. Scores per region are divided by the same noise ceiling as the global score.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/roi.pdf}
+\caption{Brain score per region (mean over participants, bars: standard error) at the best layer of GPT-2, for GloVe and for the control, with our recipe.}
+\label{fig:roi}
+\end{figure*}

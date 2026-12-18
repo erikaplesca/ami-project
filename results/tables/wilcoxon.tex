@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+ & \textbf{Comparison} & Median diff. & Participants higher & $p$ & $p$ (Holm) \\
+\midrule
+\multicolumn{6}{l}{\textit{Schrimpf recipe (OLS, shuffled sentences)}} \\
+& GloVe vs.\ control & -0.124 & 0/10 & 0.002 & 0.014 \\
+& GPT-2 vs.\ control & +0.441 & 10/10 & 0.002 & 0.014 \\
+& BERT vs.\ control & +0.211 & 8/10 & 0.014 & 0.027 \\
+& GPT-2 untrained vs.\ control & +0.126 & 7/10 & 0.160 & 0.160 \\
+& GPT-2 vs.\ GloVe & +0.676 & 10/10 & 0.002 & 0.014 \\
+& GPT-2 vs.\ GPT-2 untrained & +0.383 & 10/10 & 0.002 & 0.014 \\
+& BERT vs.\ GPT-2 & -0.235 & 0/10 & 0.002 & 0.014 \\
+\midrule
+\multicolumn{6}{l}{\textit{Our recipe (Ridge, whole passages)}} \\
+& GloVe vs.\ control & -0.100 & 1/10 & 0.006 & 0.029 \\
+& GPT-2 vs.\ control & -0.013 & 4/10 & 0.625 & 0.625 \\
+& BERT vs.\ control & -0.141 & 1/10 & 0.006 & 0.029 \\
+& GPT-2 untrained vs.\ control & -0.243 & 0/10 & 0.002 & 0.014 \\
+& GPT-2 vs.\ GloVe & +0.099 & 8/10 & 0.084 & 0.168 \\
+& GPT-2 vs.\ GPT-2 untrained & +0.199 & 9/10 & 0.004 & 0.023 \\
+& BERT vs.\ GPT-2 & -0.079 & 3/10 & 0.049 & 0.146 \\
+\bottomrule
+\end{tabular}
+\caption{Paired Wilcoxon signed-rank tests over participants on the brain score of the best layer of each model (exact test, two-sided). Median diff.: median over participants of the first minus the second model. With 10 participants the smallest possible $p$ is 0.002. Holm: correction over the seven comparisons of each recipe.}
+\label{tab:wilcoxon}
+\end{table*}

@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Schrimpf recipe}} & \multicolumn{3}{c}{\textbf{Our recipe}} \\
+ & \multicolumn{2}{c}{OLS, shuffled sentences} & \multicolumn{3}{c}{Ridge, whole passages} \\
+\textbf{Model} & Layer & Brain score & Layer & Brain score & Sig. voxels \\
+\midrule
+Control (length + position) & -- & 0.30 $\pm$ 0.21 & -- & 0.24 $\pm$ 0.13 & -- \\
+GloVe & -- & 0.13 $\pm$ 0.06 & -- & 0.25 $\pm$ 0.18 & -- \\
+GPT-2 untrained & h.11 & 0.50 $\pm$ 0.07 & h.4 & 0.15 $\pm$ 0.10 & -- \\
+BERT-base & layer.11 & 0.57 $\pm$ 0.07 & layer.4 & 0.23 $\pm$ 0.24 & -- \\
+GPT-2 & h.11 & 0.84 $\pm$ 0.14 & h.5 & 0.37 $\pm$ 0.39 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Median $\pm$ MAD over the 10 participants of the brain score (median Pearson $r$ over voxels, divided by the noise ceiling 0.3186), at the best layer of each model. Sig.\ voxels: median over participants of the number (and percentage) of voxels whose correlation is above chance (permutation over whole passages, Benjamini--Hochberg FDR $q=0.05$ per participant).}
+\label{tab:results}
+\end{table*}

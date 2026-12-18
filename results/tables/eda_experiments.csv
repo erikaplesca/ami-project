@@ -1,0 +1,3 @@
+experiment,sentences,passages,topics,words_min,words_max,words_mean,words_median
+243sentences,243,72,24,5,20,13.14,13.0
+384sentences,384,96,24,7,19,11.82,12.0

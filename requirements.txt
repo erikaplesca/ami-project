@@ -1,0 +1,14 @@
+# Python 3.11 (brainscore-language needs numpy 1.26, which has no wheels for Python 3.13+)
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+torch
+transformers
+# Pereira2018 loader: we use only its file reader; the data is downloaded directly
+# by load_pereira() in src/voxel_semantics.py
+brainscore-language
+six  # missing from brainscore-core's own dependencies
+netCDF4==1.7.4  # needed by brainscore-core; 1.7.5.x has no macOS wheel and fails to build
+ipykernel  # to run notebooks/01_eda.ipynb (e.g. in VS Code)

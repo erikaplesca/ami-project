@@ -1,0 +1,9 @@
+% OWNER: everyone
+% Edit only your own section files to avoid merge conflicts.
+
+\section{Conclusions and Future Work}
+\label{section:conclusions}
+\owner{Everyone}
+The next step is our main contribution: reading the ridge weights voxel by voxel to find each voxel's preferred topics and words, extracting semantic axes with PCA as in \citet{huth2016natural}, and measuring the variance GPT-2 explains beyond GloVe and the control features. Natural extensions are larger models \citep{antonello2023scaling} and larger datasets such as \citet{lebel2023natural}. We end with a short personal reflection.
+
+\textbf{Roberta}: the two articles I read judge a model in two different ways that I had not kept apart before: \citet{feghhi2024what} ask whether a high score on a fixed dataset still holds against simple baselines, and \citet{tuckute2024driving} ask whether the model predicts responses to sentences and participants it has not seen. Writing the evaluation code showed me how much a conclusion depends on choices that are easy to overlook: how the data are split, which baseline a model is compared with, and which layer is reported. In the next stage I want to report these choices next to every score, and to look at individual voxels instead of one median.

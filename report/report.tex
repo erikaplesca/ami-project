@@ -1,0 +1,55 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+% Remove the "review" option to generate the final version.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+% Markers for the draft: delete these two commands' uses before the final version.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\owner}[1]{\noindent\colorbox{blue!8}{\textsf{\small Owner: #1}}\par\smallskip}
+
+\title{From \textit{How Well} to \textit{What and Where}: \\
+Probing What Language Models Predict in the Human Language Network \\
+\hfill \\
+\small{Archaeology of Intelligent Machines, 2026--2027}}
+
+\author{Erika \\
+  \texttt{email} \\\And
+  Maria \\
+  \texttt{email} \\\And
+  Roberta \\
+  \texttt{email} \\
+  \texttt{@s.unibuc.ro}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) can predict a substantial part of human brain activity recorded while people read or listen to language. The standard measure of this match, the ``brain score'' \citep{schrimpf2021neural}, compresses the predictions for thousands of voxels into a single number: it tells us \emph{how well} a model predicts the brain, but not \emph{what} it predicts or \emph{where}. In this project we reproduce the brain-score benchmark on the Pereira2018 fMRI dataset \citep{pereira2018toward} following the original code of \citet{schrimpf2021neural}, compare five feature sets (simple controls, static word embeddings, BERT, GPT-2 and an untrained GPT-2) with two regression models, and evaluate them with two methods: the cross-validated brain score and a per-voxel permutation test with false-discovery-rate correction. This preliminary report sets up the data, models and evaluation that our main contribution will build on: reading the learned regression weights voxel by voxel to recover the semantic selectivity of the language network, in the spirit of \citet{huth2016natural}. With the original recipe, GPT-2 reaches a brain score of 0.84, above BERT, an untrained GPT-2 and the controls, as published. With passage-level splits and ridge regression, GPT-2 is no longer distinguishable from sentence length and position, while GloVe, BERT and the untrained GPT-2 fall below them.
+\end{abstract}
+
+% ------------------------------------------------------------------
+\input{sections/intro}
+% ------------------------------------------------------------------
+\input{sections/approach-data}
+\input{sections/approach-models}
+\input{sections/approach-regression}
+\input{sections/approach-evaluation}
+\input{sections/results}
+% ------------------------------------------------------------------
+\input{sections/limitations}
+% ------------------------------------------------------------------
+\input{sections/conclusions}
+
+\bibliography{custom}
+
+\end{document}

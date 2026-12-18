@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{OLS}} & \multicolumn{2}{c}{\textbf{Ridge}} \\
+\textbf{Model} & sentences & passages & sentences & passages \\
+\midrule
+Control (length + position) & 0.30 $\pm$ 0.21 & 0.25 $\pm$ 0.15 & 0.29 $\pm$ 0.21 & 0.24 $\pm$ 0.13 \\
+GloVe & 0.13 $\pm$ 0.06 & -0.00 $\pm$ 0.05 & 0.60 $\pm$ 0.21 & 0.25 $\pm$ 0.18 \\
+GPT-2 untrained & 0.50 $\pm$ 0.07 & 0.06 $\pm$ 0.02 & 0.76 $\pm$ 0.09 & 0.15 $\pm$ 0.10 \\
+BERT-base & 0.57 $\pm$ 0.07 & 0.24 $\pm$ 0.11 & 0.62 $\pm$ 0.18 & 0.23 $\pm$ 0.24 \\
+GPT-2 & 0.84 $\pm$ 0.14 & 0.17 $\pm$ 0.17 & 1.06 $\pm$ 0.14 & 0.37 $\pm$ 0.39 \\
+\bottomrule
+\end{tabular}
+\caption{Brain score (median $\pm$ MAD over participants, best layer chosen separately in each column) for the four combinations of regression (OLS or Ridge) and cross-validation split (shuffled sentences or whole passages).}
+\label{tab:design}
+\end{table*}

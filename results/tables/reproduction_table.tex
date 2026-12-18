@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Our reproduction}} & \multicolumn{2}{c}{\textbf{neural-nlp (published)}} \\
+\textbf{Model} & Best layer & Score & Best layer & Score \\
+\midrule
+GPT-2 & h.11 & 0.837 $\pm$ 0.141 & h.11 & 0.826 $\pm$ 0.168 \\
+BERT-base & layer.11 & 0.571 $\pm$ 0.075 & layer.11 & 0.571 $\pm$ 0.072 \\
+GPT-2 untrained & h.11 & 0.496 $\pm$ 0.067 & h.5 & 0.535 $\pm$ 0.047 \\
+\quad GPT-2 untrained, seed 1 & h.11 & 0.525 $\pm$ 0.081 & -- & -- \\
+\quad GPT-2 untrained, seed 2 & h.7 & 0.516 $\pm$ 0.055 & -- & -- \\
+GloVe & projection & 0.129 $\pm$ 0.057 & projection & 0.129 $\pm$ 0.054 \\
+Sentence length & sentence-length & 0.177 $\pm$ 0.111 & -- & -- \\
+Control (length + position) & length+position & 0.296 $\pm$ 0.206 & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Brain score (median $\pm$ MAD over the 10 participants, divided by the noise ceiling 0.3186) of the best layer, with the original recipe (OLS, 5-fold cross-validation over shuffled sentences). Published values: \texttt{precomputed-scores.csv} of neural-nlp. Sentence length and the control features are not precomputed there.}
+\label{tab:reproduction}
+\end{table*}
